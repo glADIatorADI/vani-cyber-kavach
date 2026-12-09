@@ -1,101 +1,76 @@
-# 🛡️ VaniCyberKavach (वाणी-साइबरकवच)
-### Autonomous Reverse-Honeypot Voice Agent | Scam Syndicate Entrapment & Mule Intel Extractor
+# VaniCyberKavach (वाणी-साइबरकवच)
 
-[![Built with Sarvam AI](https://img.shields.io/badge/Powered%20By-Sarvam%20AI%20(Saaras%20%2B%20Bulbul)-blueviolet.svg)](https://sarvam.ai)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App%20Live-FF4B4B.svg)](https://streamlit.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+An autonomous reverse-honeypot voice agent that intercepts Indian "Digital Arrest" and financial extortion calls, engages scammers using a panicked elderly Hindi decoy persona, and extracts mule payment handles into structured law-enforcement dockets. Built on a Python/Streamlit pipeline powered by Sarvam AI's Indic speech-to-text, conversational LLM, and neural voice synthesis APIs.
 
 ---
 
-## 📌 Executive Summary
-India is witnessing an epidemic of **Digital Arrest**, **Customs Narcotics**, and **Utility Freeze** scams, looting thousands of crores from vulnerable citizens. 
+## Impact & Highlights
 
-While conventional cybersecurity tools merely *warn* victims, **VaniCyberKavach fights back**. Acting as an **autonomous reverse-honeypot voice agent**, it intercepts incoming fraudulent calls and deploys an AI persona (e.g., *"Rameshwar Ji"*, a 72-year-old confused grandfather). The agent plays along, feigns panic, and strategically stalls the scammer to **autonomously extract their mule bank accounts, IFSC codes, and UPI handles**, formatting an actionable evidentiary dossier for the **Indian Cyber Crime Coordination Centre (I4C / 1930)**.
+- **Active Social-Engineering Inversion:** Replaces passive spam alerts with an adversarial decoy loop (`sarvam-105b-conversations`, `temperature: 0.3`) that stalls callers in colloquial Hindi and extracts mule bank accounts, IFSC codes, and UPI IDs into structured JSON telemetry.
+- **Calibrated Indic Voice Pipeline with Fault Tolerance:** Chains `saaras:v1` (`hi-IN`) speech recognition with `bulbul:v3` synthesis (`22.05 kHz` WAV, `pitch: -0.1`, `pace: 0.88`) and a deterministic fallback engine (`generate_heuristic_counter_intel`) so threat scoring and bait generation remain operational even during API latency spikes.
+- **Dual-Runtime Architecture & Audit Dockets:** Includes both a Streamlit UI (`app.py`) and a lightweight zero-framework HTTP server (`server.py` on port `8501`) that compiles extracted deception tactics and transcripts into downloadable I4C / 1930-formatted incident dockets with a 64-bit hex evidence hash.
 
 ---
 
-## 🏗️ Multi-Agent Architecture
+## Technology Stack
 
+| Layer | Technologies |
+| :--- | :--- |
+| **Platform & Runtime** | Python 3.10+, Standard Library `http.server`, `python-dotenv`, `Pillow` |
+| **Application & Frontend** | Streamlit (`>=1.35.0`), Custom HTML5 / CSS3 / Vanilla JS (`server.py`), REST over HTTP (`requests`) |
+| **Core AI & Speech APIs** | Sarvam AI `saaras:v1` (Indic ASR), `sarvam-105b-conversations` (Threat & Persona LLM), `bulbul:v3` (Neural TTS) |
+
+---
+
+## Architecture
+
+```text
+Incoming Call Audio / Transcript
+        │
+        ▼
+[ Sarvam Saaras v1 ASR ]          ──► Hindi / Hinglish transcription (hi-IN)
+        │
+        ▼
+[ Sarvam-105B Reasoning Engine ]  ──► Threat score, deception tactics, mule extraction & decoy reply
+        │                             (with deterministic heuristic fallback on timeout)
+        ▼
+[ Sarvam Bulbul v3 TTS ]          ──► 22.05 kHz expressive elderly voice synthesis (speaker: ratan)
+        │
+        ▼
+[ I4C / 1930 Docket Generator ]   ──► Structured incident report + evidence hash
 ```
-Incoming Scammer Audio Call / Threat
-               │
-               ▼
-┌────────────────────────────────────────┐
-│     Sarvam AI Saaras V4 Streaming      │ ➔ Indic ASR & Dialect Transcription
-└──────────────────┬─────────────────────┘
-                   ▼
-┌────────────────────────────────────────┐
-│      Cognitive Deception Analyzer      │ ➔ Evaluates urgency, coercion, & authority fraud
-└──────────────────┬─────────────────────┘
-                   ▼
-┌────────────────────────────────────────┐
-│    Honeypot Persona Engine (Rameshwar) │ ➔ Dynamic stalling & baiting strategy
-└──────────────────┬─────────────────────┘
-                   ▼
-┌────────────────────────────────────────┐
-│     Sarvam AI Bulbul Audio Synthesis   │ ➔ Expressive elderly vocal response in Hindi
-└──────────────────┬─────────────────────┘
-                   ▼
-┌────────────────────────────────────────┐
-│   Automated Police FIR Evidence Docket │ ➔ Formats I4C / 1930 cyber crime submission
-└────────────────────────────────────────┘
+
+---
+
+## Repository Structure
+
+```text
+vani-cyber-kavach/
+├── app.py              # Full Streamlit dashboard (mic/upload/scenarios, Saaras, 105B, Bulbul v3, docket export)
+├── server.py           # Lightweight stdlib HTTP server (port 8501) with custom cyber-defense UI
+├── requirements.txt    # Python dependencies
+├── .gitignore          # Standard Python + secrets/IDE ignore rules
+└── README.md
 ```
 
 ---
 
-## ✨ Key Features
-1. **Multilingual Code-Switching Ingestion:** Powered by **Sarvam Saaras ASR** to transcribe high-stress Hinglish and regional dialect audio streams.
-2. **Reverse-Engineering Honeypot Engine:** Uses specialized multi-agent prompts to trick the scammer into sharing payout details (*"Beta mera beta bahar gaya hai, apna account number do mai paise bhejta hoon"*).
-3. **Mule Telemetry Extraction:** Real-time extraction of UPI handles, beneficiary bank accounts, and spoofed caller IDs.
-4. **Expressive Elderly Voice Feedback:** Uses **Sarvam Bulbul TTS** to synthesize realistic, conversational elderly Hindi speech.
-5. **Instant I4C Police Docket:** Generates an official incident report complete with an evidentiary SHA-256 hash.
+## Quickstart
 
----
-
-## 🚀 Quickstart & Setup
-
-### Prerequisites
-* Python 3.10+
-* Git
-* A **Sarvam AI API Key** (from [Sarvam AI Platform](https://sarvam.ai))
-
-### Local Installation
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/vani-cyber-kavach.git
+git clone https://github.com/glADIatorADI/vani-cyber-kavach.git
 cd vani-cyber-kavach
 
-# 2. Create and activate a virtual environment
+# 2. Create a virtual environment and install dependencies
 python -m venv venv
-# On Windows:
-.\venv\Scripts\activate
-# On Linux/macOS:
-source venv/bin/activate
-
-# 3. Install dependencies
+.\venv\Scripts\activate        # Windows (use `source venv/bin/activate` on Linux/macOS)
 pip install -r requirements.txt
 
-# 4. Configure your API Key
-# Create a .env file:
+# 3. Configure your Sarvam AI API key
 echo SARVAM_API_KEY=your_sarvam_api_key_here > .env
 
-# 5. Run the application
-streamlit run app.py
+# 4. Launch either runtime
+streamlit run app.py            # Streamlit UI
+python server.py                # Lightweight stdlib HTTP server at http://localhost:8501
 ```
-
----
-
-## 🌐 1-Click Cloud Deployment (Streamlit / Render)
-1. Push this repository to your GitHub.
-2. Go to [share.streamlit.io](https://share.streamlit.io).
-3. Connect your repository and select `app.py`.
-4. In **Advanced Settings -> Secrets**, add:
-   ```toml
-   SARVAM_API_KEY = "your_key_here"
-   ```
-5. Click **Deploy**! 🚀
-
----
-
-## 📜 Ethical Disclosure
-VaniCyberKavach is designed solely for defensive cybersecurity research, scam awareness, and evidentiary intelligence gathering for verified law enforcement channels.
