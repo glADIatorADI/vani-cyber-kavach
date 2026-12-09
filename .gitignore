@@ -56,6 +56,10 @@ env.bak/
 venv.bak/
 .streamlit/secrets.toml
 
+# Logs & temporary audio artifacts
+*.log
+*.wav
+
 # IDE & OS files
 .vscode/
 .idea/

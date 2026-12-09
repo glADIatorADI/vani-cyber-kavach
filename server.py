@@ -20,9 +20,23 @@ except ImportError:
     print("Error: 'requests' package not found. Please install: pip install requests")
     sys.exit(1)
 
+def load_local_env(env_path=".env"):
+    """Load key=value pairs from a local .env file without extra dependencies."""
+    if not os.path.exists(env_path):
+        return
+    with open(env_path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            k, v = line.split("=", 1)
+            os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+
+load_local_env()
+
 # Configuration
-PORT = 8501
-SARVAM_KEY = os.getenv("SARVAM_API_KEY", "sk_xel2nizj_mo7MrVzsOmK2iEOuJwkFVHkB")
+PORT = int(os.getenv("PORT", "8501"))
+SARVAM_KEY = os.getenv("SARVAM_API_KEY", "")
 SARVAM_BASE = "https://api.sarvam.ai"
 
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -375,6 +389,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 def call_sarvam_llm(prompt, persona):
+    if not SARVAM_KEY:
+        return {
+            "scam_type": "CBI Narcotics / Digital Arrest Extortion (Offline Heuristic Mode)",
+            "threat_score": 98,
+            "tactics": ["False Authority Impersonation (CBI/Police)", "Coercion & Immediate Arrest Threat", "Video Confinement"],
+            "extracted_mules": ["mule_account: 918204928192 (Bank of Maharashtra)", "upi_id: cyber.clearance99@okhdfcbank", "caller_id: +91 98210-92819"],
+            "bait_response": "अरे बाप रे! मुझे जेल मत भेजो बाबूजी, मैं तो बस गंगा किनारे बैठा एक गरीब बूढ़ा हूँ! तुम मुझे अपना बैंक खाता नंबर या यूपीआई आईडी बताओ ताकि मैं अपने पास वाले साइबर कैफे से तुरंत पचास हजार रुपये भेज दूँ।"
+        }
     headers = {"api-subscription-key": SARVAM_KEY, "Content-Type": "application/json"}
     sys_prompt = f"You are VaniCyberKavach, disguised as {persona}. Act completely terrified, naive, and technologically illiterate in conversational rustic Hindi. Beg not to be arrested and ask the scammer for their Bank Account Number or UPI ID so you can send money via your cyber cafe. Return JSON with keys: scam_type, threat_score (int 85-99), tactics (list of 3 strings), extracted_mules (list of 2 strings with fake account/UPI), bait_response (Hindi string)."
     
@@ -406,6 +428,8 @@ def call_sarvam_llm(prompt, persona):
     }
 
 def call_sarvam_tts(text):
+    if not SARVAM_KEY or not text:
+        return ""
     headers = {"api-subscription-key": SARVAM_KEY, "Content-Type": "application/json"}
     payload = {
         "inputs": [text[:500]],

@@ -67,10 +67,10 @@ python -m venv venv
 .\venv\Scripts\activate        # Windows (use `source venv/bin/activate` on Linux/macOS)
 pip install -r requirements.txt
 
-# 3. Configure your Sarvam AI API key
+# 3. Configure your Sarvam AI API key (never commit .env)
 echo SARVAM_API_KEY=your_sarvam_api_key_here > .env
 
 # 4. Launch either runtime
-streamlit run app.py            # Streamlit UI
+streamlit run app.py            # Streamlit UI (reads .env or st.secrets)
 python server.py                # Lightweight stdlib HTTP server at http://localhost:8501
 ```

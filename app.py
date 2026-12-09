@@ -64,6 +64,11 @@ SARVAM_BASE_URL = "https://api.sarvam.ai"
 
 def get_sarvam_api_key():
     key = os.getenv("SARVAM_API_KEY", "")
+    if not key:
+        try:
+            key = st.secrets.get("SARVAM_API_KEY", "")
+        except Exception:
+            pass
     if "api_key" in st.session_state and st.session_state.api_key:
         key = st.session_state.api_key
     return key
